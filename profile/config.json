@@ -6,12 +6,9 @@
   "subtitle": "B.Tech CSE (AI & ML) · machine learning, end to end",
   "location": "Kochi, India",
   "photo": {
-    "file": "avatar.png",
-    "crop": {
-      "left": 100,
-      "top": 55,
-      "size": 450
-    }
+    "file": "avatar.webp",
+    "crop": { "left": 528, "top": 436, "size": 350 },
+    "shape": "circle"
   },
   "about": [
     {
