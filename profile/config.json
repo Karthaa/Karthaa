@@ -8,7 +8,8 @@
   "photo": {
     "file": "avatar.webp",
     "crop": { "left": 528, "top": 436, "size": 350 },
-    "shape": "circle"
+    "shape": "circle",
+    "grid": 56
   },
   "about": [
     {

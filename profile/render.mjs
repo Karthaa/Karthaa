@@ -247,18 +247,20 @@ const cards = {};
 
 // 1. Header
 const crop = config.photo.crop;
+const GRID = config.photo.grid ?? 40; // squares across the photo
+const HALF = GRID / 2;
 const photoRaw = await sharp(join(here, config.photo.file))
   .extract({ left: crop.left, top: crop.top, width: crop.size, height: crop.size })
-  .resize(40, 40, { kernel: "lanczos3" })
+  .resize(GRID, GRID, { kernel: "lanczos3" })
   .ensureAlpha()
   .raw()
   .toBuffer();
 const px = [];
-for (let i = 0; i < 1600; i++) {
+for (let i = 0; i < GRID * GRID; i++) {
   const [r, g, b, a] = photoRaw.subarray(i * 4, i * 4 + 4);
   px.push(a < 140 ? null : 0.2126 * r + 0.7152 * g + 0.0722 * b);
 }
-const inPhoto = (i) => config.photo.shape !== "circle" || Math.hypot((i % 40) + 0.5 - 20, Math.floor(i / 40) + 0.5 - 20) <= 20;
+const inPhoto = (i) => config.photo.shape !== "circle" || Math.hypot((i % GRID) + 0.5 - HALF, Math.floor(i / GRID) + 0.5 - HALF) <= HALF;
 const lums = px.filter((v, i) => v !== null && inPhoto(i)).sort((a, b) => a - b);
 // Shade of each square: half its rank in the whole photo, half its rank among its
 // neighbours, so a face in shadow still shows its features next to a bright shirt.
@@ -269,13 +271,14 @@ const rankIn = (list, v) => {
 };
 const levels = px.map((v, i) => {
   if (v === null || !inPhoto(i)) return null;
-  const r = Math.floor(i / 40), c = i % 40;
+  const r = Math.floor(i / GRID), c = i % GRID;
+  const k = Math.round(GRID / 8);
   const near = [];
-  for (let dr = -5; dr <= 5; dr++)
-    for (let dc = -5; dc <= 5; dc++) {
+  for (let dr = -k; dr <= k; dr++)
+    for (let dc = -k; dc <= k; dc++) {
       const rr = r + dr, cc = c + dc;
-      if (rr < 0 || cc < 0 || rr > 39 || cc > 39) continue;
-      const n = px[rr * 40 + cc];
+      if (rr < 0 || cc < 0 || rr >= GRID || cc >= GRID) continue;
+      const n = px[rr * GRID + cc];
       if (n !== null) near.push(n);
     }
   const t = 0.5 * rankIn(lums, v) + 0.5 * rankIn(near, v);
@@ -287,21 +290,21 @@ cards.header = async (mode) => {
   const an = animator();
   let body = "";
   // photo
-  const cell = 9, sq = 7.6, ox = 44, oy = 30;
+  const cell = 360 / GRID, sq = r1(cell * 0.84), rx = r1(cell * 0.18), ox = 44, oy = 30;
   const circle = config.photo.shape === "circle";
-  if (circle) body += `<circle cx="${ox + 20 * cell - (cell - sq) / 2}" cy="${oy + 20 * cell - (cell - sq) / 2}" r="${20 * cell + 6}" fill="none" stroke="${t.border}" stroke-width="2"/>`;
-  for (let r = 0; r < 40; r++) {
-    for (let c = 0; c < 40; c++) {
-      if (circle && Math.hypot(c + 0.5 - 20, r + 0.5 - 20) > 20) continue;
-      const v = px[r * 40 + c];
-      const x = ox + c * cell, y = oy + r * cell;
+  if (circle) body += `<circle cx="${r1(ox + HALF * cell - (cell - sq) / 2)}" cy="${r1(oy + HALF * cell - (cell - sq) / 2)}" r="${r1(HALF * cell + 6)}" fill="none" stroke="${t.border}" stroke-width="2"/>`;
+  for (let r = 0; r < GRID; r++) {
+    for (let c = 0; c < GRID; c++) {
+      if (circle && Math.hypot(c + 0.5 - HALF, r + 0.5 - HALF) > HALF) continue;
+      const v = px[r * GRID + c];
+      const x = r1(ox + c * cell), y = r1(oy + r * cell);
       if (v === null) {
-        body += `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="1.6" fill="${t.sq[0]}"/>`;
+        body += `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="${rx}" fill="${t.sq[0]}"/>`;
         continue;
       }
-      const l = levels[r * 40 + c];
+      const l = levels[r * GRID + c];
       const fill = mode === "light" ? t.shades[6 - l] : t.shades[l];
-      body += `<rect class="${an.in("pop", 0.15 + ((r + c) / 78) * 1.5, 0.35)}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="1.6" fill="${fill}"/>`;
+      body += `<rect class="${an.in("pop", 0.15 + ((r + c) / (2 * GRID - 2)) * 1.5, 0.35)}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="${rx}" fill="${fill}"/>`;
     }
   }
   // name
