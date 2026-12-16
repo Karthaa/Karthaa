@@ -1,0 +1,212 @@
+{
+  "username": "Karthaa",
+  "fullName": "Sreehari S Kartha",
+  "headerName": "SREEHARI",
+  "role": "AI Engineer Intern at Orunbase",
+  "subtitle": "B.Tech CSE (AI & ML) · machine learning, end to end",
+  "location": "Kochi, India",
+  "photo": {
+    "file": "avatar.png",
+    "crop": {
+      "left": 100,
+      "top": 55,
+      "size": 450
+    }
+  },
+  "about": [
+    {
+      "message": "Building Harvest Lens: crop yield forecasts tested on unseen years",
+      "date": "now"
+    },
+    {
+      "message": "Shipped SpaceGo with an MCP server for AI assistants",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "Co-authored a paper selected for a poster at IRIS 27, IIT Madras",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "Joined Orunbase as AI Engineer Intern (Agentic Development)",
+      "date": "Nov 2026"
+    },
+    {
+      "message": "4th place, Smart India Hackathon internal round (Team Error404)",
+      "date": "2025"
+    },
+    {
+      "message": "Started B.Tech CSE (AI & ML) at Jain University, Kochi",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "scikit-learn",
+      "icon": "scikitlearn"
+    },
+    {
+      "name": "Pandas",
+      "icon": "pandas"
+    },
+    {
+      "name": "NumPy",
+      "icon": "numpy"
+    },
+    {
+      "name": "PyTorch",
+      "icon": "pytorch"
+    },
+    {
+      "name": "TensorFlow",
+      "icon": "tensorflow"
+    },
+    {
+      "name": "Jupyter",
+      "icon": "jupyter"
+    },
+    {
+      "name": "MCP",
+      "icon": "modelcontextprotocol"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Supabase",
+      "icon": "supabase"
+    },
+    {
+      "name": "Cloudflare",
+      "icon": "cloudflareworkers"
+    },
+    {
+      "name": "Vercel",
+      "icon": "vercel"
+    },
+    {
+      "name": "GH Actions",
+      "icon": "githubactions"
+    }
+  ],
+  "projects": [
+    {
+      "name": "harvest-lens",
+      "title": "Harvest Lens",
+      "link": "https://github.com/Karthaa/harvest-lens",
+      "description": "Crop yield forecasts for 30 Indian states, walk-forward tested on 7,874 forecasts and served in a live dashboard.",
+      "language": "Python",
+      "tags": [
+        "machine learning",
+        "forecasting",
+        "live"
+      ]
+    },
+    {
+      "name": "spacego-2",
+      "title": "SpaceGo",
+      "link": "https://github.com/Karthaa/spacego-2",
+      "description": "Book spaces in Kochi by the hour or day, with an MCP server so AI assistants can search and price bookings.",
+      "language": "TypeScript",
+      "tags": [
+        "MCP",
+        "PostGIS",
+        "Cloudflare"
+      ]
+    },
+    {
+      "name": "VolunteerConnect",
+      "title": "Volunteer Connect",
+      "link": "https://github.com/Karthaa/VolunteerConnect",
+      "description": "Volunteering roles from reviewed organisations, check-in with rotating codes and verifiable certificates.",
+      "language": "TypeScript",
+      "tags": [
+        "Next.js",
+        "Supabase",
+        "access rules"
+      ]
+    },
+    {
+      "name": "kerala-patient-platform",
+      "title": "CareShore",
+      "link": "https://github.com/Karthaa/kerala-patient-platform",
+      "description": "International patient coordination for Kerala: hospital discovery, validated enquiries and a staff dashboard.",
+      "language": "TypeScript",
+      "tags": [
+        "Next.js",
+        "Zod",
+        "Supabase"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "icon": "globe",
+      "url": "https://sreehariskartha.vercel.app"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Karthaa"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/sreehariskartha"
+    },
+    {
+      "label": "Email",
+      "icon": "mail",
+      "url": "mailto:sreehariskartha123@gmail.com"
+    }
+  ],
+  "languages": {
+    "exclude": [],
+    "top": 5
+  },
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
+    }
+  }
+}
